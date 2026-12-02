@@ -1,0 +1,257 @@
+package net.ghost.client.module;
+
+import java.util.List;
+import net.ghost.client.module.impl.client.HotkeysModule;
+import net.ghost.client.module.impl.client.HudModule;
+import net.ghost.client.module.impl.client.PerformanceModule;
+import net.ghost.client.module.impl.client.RadarModule;
+import net.ghost.client.module.impl.client.RegionMapModule;
+import net.ghost.client.module.impl.client.SpotifyHudModule;
+import net.ghost.client.module.impl.combat.AimAssistModule;
+import net.ghost.client.module.impl.combat.AnchorAuraModule;
+import net.ghost.client.module.impl.combat.AutoCityModule;
+import net.ghost.client.module.impl.combat.AutoInvTotemModule;
+import net.ghost.client.module.impl.combat.AutoTotemModule;
+import net.ghost.client.module.impl.combat.CrystalAuraModule;
+import net.ghost.client.module.impl.combat.CrystalMacroModule;
+import net.ghost.client.module.impl.combat.CrystalOptimizerModule;
+import net.ghost.client.module.impl.combat.FastXpModule;
+import net.ghost.client.module.impl.combat.FriendGuardModule;
+import net.ghost.client.module.impl.combat.HoverTotemModule;
+import net.ghost.client.module.impl.combat.JumpResetModule;
+import net.ghost.client.module.impl.combat.KeyThrowModule;
+import net.ghost.client.module.impl.combat.KillAuraModule;
+import net.ghost.client.module.impl.combat.MaceModule;
+import net.ghost.client.module.impl.combat.ShieldBreakerModule;
+import net.ghost.client.module.impl.combat.SingleAnchorMacroModule;
+import net.ghost.client.module.impl.combat.SpearLungeModule;
+import net.ghost.client.module.impl.combat.TriggerbotModule;
+import net.ghost.client.module.impl.combat.WTapRecodeModule;
+import net.ghost.client.module.impl.misc.AirStuckModule;
+import net.ghost.client.module.impl.misc.AmethystBypassModule;
+import net.ghost.client.module.impl.misc.AntiTrapModule;
+import net.ghost.client.module.impl.misc.AntiVanishModule;
+import net.ghost.client.module.impl.misc.AutoClickerModule;
+import net.ghost.client.module.impl.misc.AutoEatModule;
+import net.ghost.client.module.impl.misc.AutoReconnectModule;
+import net.ghost.client.module.impl.misc.AutoRelogModule;
+import net.ghost.client.module.impl.misc.AutoReplenishModule;
+import net.ghost.client.module.impl.misc.ChatMacroModule;
+import net.ghost.client.module.impl.misc.CoordSnapperModule;
+import net.ghost.client.module.impl.misc.DiscordPresenceModule;
+import net.ghost.client.module.impl.misc.DonutNoFallModule;
+import net.ghost.client.module.impl.misc.FakeStats;
+import net.ghost.client.module.impl.misc.FreecamModule;
+import net.ghost.client.module.impl.misc.HomeMetaModule;
+import net.ghost.client.module.impl.misc.LegitAutoToolModule;
+import net.ghost.client.module.impl.misc.NameProtectModule;
+import net.ghost.client.module.impl.misc.NetheriteFinderModule;
+import net.ghost.client.module.impl.misc.NoInvLeakModule;
+import net.ghost.client.module.impl.misc.PlayerBypassModule;
+import net.ghost.client.module.impl.misc.PlayerDetectionModule;
+import net.ghost.client.module.impl.misc.QuantumModule;
+import net.ghost.client.module.impl.misc.RenderDistanceToggleModule;
+import net.ghost.client.module.impl.misc.RenderUtilModule;
+import net.ghost.client.module.impl.misc.SkinChangeModule;
+import net.ghost.client.module.impl.misc.SlowSwingModule;
+import net.ghost.client.module.impl.misc.SpamModule;
+import net.ghost.client.module.impl.misc.SpawnerProtectModule;
+import net.ghost.client.module.impl.misc.SpeedMineModule;
+import net.ghost.client.module.impl.misc.StaffListModule;
+import net.ghost.client.module.impl.misc.TridentUtilModule;
+import net.ghost.client.module.impl.misc.WeatherNotifierModule;
+import net.ghost.client.module.impl.movement.AutoJumpModule;
+import net.ghost.client.module.impl.movement.AutoWalkModule;
+import net.ghost.client.module.impl.movement.BoatFlyModule;
+import net.ghost.client.module.impl.movement.BoatNoclipModule;
+import net.ghost.client.module.impl.movement.ClickTpModule;
+import net.ghost.client.module.impl.movement.ElytraFlyModule;
+import net.ghost.client.module.impl.movement.ElytraSwapModule;
+import net.ghost.client.module.impl.movement.EntityControlModule;
+import net.ghost.client.module.impl.movement.EntitySpeedModule;
+import net.ghost.client.module.impl.movement.FlyModule;
+import net.ghost.client.module.impl.movement.JesusModule;
+import net.ghost.client.module.impl.movement.NoJumpDelayModule;
+import net.ghost.client.module.impl.movement.SneakModule;
+import net.ghost.client.module.impl.movement.SpeedModule;
+import net.ghost.client.module.impl.movement.SpiderModule;
+import net.ghost.client.module.impl.movement.SprintModule;
+import net.ghost.client.module.impl.movement.TridentBoostModule;
+import net.ghost.client.module.impl.render.AtmosphereModule;
+import net.ghost.client.module.impl.render.BlockEntityDebugModule;
+import net.ghost.client.module.impl.render.BlockEspModule;
+import net.ghost.client.module.impl.render.BlockOverlayModule;
+import net.ghost.client.module.impl.render.ChunkScannerModule;
+import net.ghost.client.module.impl.render.ColorGradingModule;
+import net.ghost.client.module.impl.render.CustomCrosshairModule;
+import net.ghost.client.module.impl.render.CustomFovModule;
+import net.ghost.client.module.impl.render.CustomGlintModule;
+import net.ghost.client.module.impl.render.EspModule;
+import net.ghost.client.module.impl.render.FloatingRelicsModule;
+import net.ghost.client.module.impl.render.FreelookModule;
+import net.ghost.client.module.impl.render.FullbrightModule;
+import net.ghost.client.module.impl.render.HandAuraModule;
+import net.ghost.client.module.impl.render.HandModelModule;
+import net.ghost.client.module.impl.render.HandsModule;
+import net.ghost.client.module.impl.render.HitParticlesModule;
+import net.ghost.client.module.impl.render.HoleEspModule;
+import net.ghost.client.module.impl.render.ItemEspModule;
+import net.ghost.client.module.impl.render.JumpCirclesModule;
+import net.ghost.client.module.impl.render.LightEspModule;
+import net.ghost.client.module.impl.render.LowHealthWarningModule;
+import net.ghost.client.module.impl.render.MotionBlurModule;
+import net.ghost.client.module.impl.render.NametagsModule;
+import net.ghost.client.module.impl.render.NoRenderModule;
+import net.ghost.client.module.impl.render.PearlTrajectoryModule;
+import net.ghost.client.module.impl.render.PrimeChunkFinderModule;
+import net.ghost.client.module.impl.render.RelicParticlesModule;
+import net.ghost.client.module.impl.render.ShaderEspModule;
+import net.ghost.client.module.impl.render.SpawnerNametagsModule;
+import net.ghost.client.module.impl.render.SpawnerNotifierModule;
+import net.ghost.client.module.impl.render.StorageEspModule;
+import net.ghost.client.module.impl.render.SusChunkFinderModule;
+import net.ghost.client.module.impl.render.SwingAnimationModule;
+import net.ghost.client.module.impl.render.TargetEspModule;
+import net.ghost.client.module.impl.render.TimeChangerModule;
+import net.ghost.client.module.impl.render.TotemSpiritModule;
+import net.ghost.client.module.impl.render.TracersModule;
+import net.ghost.client.module.impl.render.TrajectoriesModule;
+import net.ghost.client.module.impl.render.WeaponInspectModule;
+import net.ghost.client.module.impl.render.XrayModule;
+import net.ghost.client.module.impl.render.ZoomModule;
+import net.ghost.client.module.impl.render.character.CharacterModule;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
+
+@Environment(EnvType.CLIENT)
+public final class BuiltinModuleProvider implements ModuleProvider {
+   @Override
+   public String id() {
+      return "builtin";
+   }
+
+   @Override
+   public List<ClientModule> createModules() {
+      return List.of(
+         new AimAssistModule(),
+         new SingleAnchorMacroModule(),
+         new AnchorAuraModule(),
+         new CrystalMacroModule(),
+         new CrystalAuraModule(),
+         new AutoCityModule(),
+         new TriggerbotModule(),
+         new KillAuraModule(),
+         new ShieldBreakerModule(),
+         new MaceModule(),
+         new HoverTotemModule(),
+         new FastXpModule(),
+         new AutoTotemModule(),
+         new AutoInvTotemModule(),
+         new WTapRecodeModule(),
+         new CrystalOptimizerModule(),
+         new FriendGuardModule(),
+         new SpearLungeModule(),
+         new JumpResetModule(),
+         new KeyThrowModule(),
+         new LegitAutoToolModule(),
+         new AutoClickerModule(),
+         new AutoEatModule(),
+         new AutoReplenishModule(),
+         new AutoReconnectModule(),
+         new AntiVanishModule(),
+         new PlayerDetectionModule(),
+         new AutoRelogModule(),
+         new AntiTrapModule(),
+         new AirStuckModule(),
+         new SpawnerProtectModule(),
+         new StaffListModule(),
+         new PlayerBypassModule(),
+         new NetheriteFinderModule(),
+         new RenderDistanceToggleModule(),
+         new HomeMetaModule(),
+         new TridentUtilModule(),
+         new QuantumModule(),
+         new RenderUtilModule(),
+         new DonutNoFallModule(),
+         new SpeedMineModule(),
+         new AmethystBypassModule(),
+         new FreecamModule(),
+         new SpamModule(),
+         new CoordSnapperModule(),
+         new ChatMacroModule(),
+         new NameProtectModule(),
+         new NoInvLeakModule(),
+         new FakeStats(),
+         new WeatherNotifierModule(),
+         new FlyModule(),
+         new AutoWalkModule(),
+         new AutoJumpModule(),
+         new ClickTpModule(),
+         new BoatFlyModule(),
+         new BoatNoclipModule(),
+         new ElytraFlyModule(),
+         new ElytraSwapModule(),
+         new EntityControlModule(),
+         new EntitySpeedModule(),
+         new JesusModule(),
+         new SneakModule(),
+         new SpeedModule(),
+         new SpiderModule(),
+         new SprintModule(),
+         new NoJumpDelayModule(),
+         new TridentBoostModule(),
+         new SlowSwingModule(),
+         new SwingAnimationModule(),
+         new WeaponInspectModule(),
+         new HandModelModule(),
+         new HandsModule(),
+         new HandAuraModule(),
+         new SkinChangeModule(),
+         new SpawnerNotifierModule(),
+         new SusChunkFinderModule(),
+         new ChunkScannerModule(),
+         new PrimeChunkFinderModule(),
+         new BlockEntityDebugModule(),
+         new LightEspModule(),
+         new FullbrightModule(),
+         new EspModule(),
+         new ShaderEspModule(),
+         new NametagsModule(),
+         new SpawnerNametagsModule(),
+         new BlockEspModule(),
+         new BlockOverlayModule(),
+         new StorageEspModule(),
+         new FreelookModule(),
+         new HoleEspModule(),
+         new PearlTrajectoryModule(),
+         new TrajectoriesModule(),
+         new ItemEspModule(),
+         new XrayModule(),
+         new NoRenderModule(),
+         new CustomFovModule(),
+         new ZoomModule(),
+         new CustomCrosshairModule(),
+         new CustomGlintModule(),
+         new HitParticlesModule(),
+         new TargetEspModule(),
+         new TotemSpiritModule(),
+         new RelicParticlesModule(),
+         new MotionBlurModule(),
+         new AtmosphereModule(),
+         new ColorGradingModule(),
+         new JumpCirclesModule(),
+         new CharacterModule(),
+         new FloatingRelicsModule(),
+         new TimeChangerModule(),
+         new LowHealthWarningModule(),
+         new HudModule(),
+         new SpotifyHudModule(),
+         new RegionMapModule(),
+         new RadarModule(),
+         new HotkeysModule(),
+         new TracersModule(),
+         new PerformanceModule(),
+         new DiscordPresenceModule()
+      );
+   }
+}

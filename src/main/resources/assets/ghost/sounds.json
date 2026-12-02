@@ -1,0 +1,6 @@
+{
+  "spawner_notify": {
+    "subtitle": "subtitles.ghost.spawner_notify",
+    "sounds": ["ghost:spawner_notify"]
+  }
+}

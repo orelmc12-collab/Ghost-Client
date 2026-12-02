@@ -1,0 +1,12 @@
+{
+  "required": false,
+  "package": "net.ghost.client.mixin.indigo",
+  "plugin": "net.ghost.client.mixin.indigo.GhostIndigoMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "MixinAbstractTerrainRenderContext"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
