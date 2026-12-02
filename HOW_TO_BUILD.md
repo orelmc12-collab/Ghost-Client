@@ -1,16 +1,14 @@
 # How to build Ghost Client
 
-## 1. Copy the fonts + shaders from the original Anubis jar (REQUIRED)
-Open `Anubis-0.9.9.jar` with 7-Zip and go into `assets/anubis/`.
-Copy EVERYTHING into `src/main/resources/assets/ghost/`.
-When 7-Zip asks to overwrite files -> choose **"No to All"** (keep the Ghost versions!).
+## 1. Nothing to copy any more
+Everything is included: fonts (Geist + Rajdhani, OFL), the effect shaders, all Ghost art,
+language file, sound and the 67 model. You do NOT need the Anubis jar.
 
-The Ghost versions you must NOT overwrite: icons, lang, sounds, characters,
-textures/gui (head, hud_emblem, menu backgrounds, ghost_backdrop) and textures/misc.
+## Easiest: let GitHub build it
+Push this folder to a GitHub repo -> the "Build Ghost Client" action builds the jar ->
+download it from the repo's Releases page.
 
-What you are really taking from the jar: `fonts/` (geist + rajdhani) and `shaders/`.
-Inside copied .json files, replace "anubis:" with "ghost:".
-
+## Or build on a PC
 ## 2. Open in IntelliJ (JDK 21) and wait for Gradle
 ## 3. Check versions in gradle.properties at https://fabricmc.net/develop/ (1.21.11)
 ## 4. Build:  gradlew build   ->  build/libs/ghost-client-0.9.9+mc1.21.11.jar
